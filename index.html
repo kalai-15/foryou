@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Please forgive me 🥺</title>
+<meta name="claude:search" content="A cute pastel apology website a boyfriend sends to his girlfriend. She taps through crying bears, a silly sorry-level meter, forgive or still-mad buttons, a promise letter and a final hug. Soft pink and lavender with floating hearts and handwritten type, like an interactive love note.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF6F0;--pink:#FFD3E1;--lav:#E7DCFF;--rose:#E2577F;--ink:#5A3646;--card:#FFFFFF;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2A1B26;--pink:#4A2A3B;--lav:#382D52;--rose:#FF8FB0;--ink:#FBE6EE;--card:#3A2633;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2A1B26;--pink:#4A2A3B;--lav:#382D52;--rose:#FF8FB0;--ink:#FBE6EE;--card:#3A2633;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,var(--bg),var(--pink) 40%,var(--lav));color:var(--ink);font:400 1.3rem/1.45 Gaegu,"Comic Sans MS",cursive;text-align:center;overflow-x:hidden}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 1.25rem;max-width:34rem;margin:auto}
+.hide{display:none}
+h1,h2{font-weight:700;line-height:1.1;margin:.4em 0}h1{font-size:3rem}h2{font-size:2.3rem}
+p{margin:.5em 0}.sub{opacity:.8}
+.face{font-size:6rem;line-height:1;display:inline-block}
+.tremble{animation:tr .25s infinite alternate}@keyframes tr{to{transform:translate(2px,-1px) rotate(2deg)}}
+.bob{animation:bob 2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-10px)}}
+button{font:700 1.4rem Gaegu,cursive;color:#fff;background:var(--rose);border:0;border-radius:999px;padding:.7em 1.5em;margin:.5em;box-shadow:0 6px 0 #b8385f;cursor:pointer;transition:transform .15s,left .3s,top .3s}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #b8385f}button:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
+button.alt{background:var(--card);color:var(--ink);box-shadow:0 6px 0 #c9a9b8}
+.card{background:var(--card);border-radius:28px;padding:1.6rem;box-shadow:0 10px 30px rgba(226,87,127,.18);margin-top:1rem}
+.letter{border:2px dashed var(--rose);position:relative;text-align:left}
+.seal{position:absolute;top:-26px;left:50%;transform:translateX(-50%);width:52px;height:52px;border-radius:50%;background:var(--rose);display:grid;place-items:center;font-size:1.6rem;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
+#count{font-size:3.2rem;font-weight:700;color:var(--rose)}
+.err{color:var(--rose);font-weight:700}
+.fly{position:fixed;pointer-events:none;z-index:50;animation:fly 1.8s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(1.6) rotate(var(--r));opacity:0}}
+.bg{position:fixed;bottom:-2rem;pointer-events:none;opacity:.5;animation:up linear infinite;z-index:-1}@keyframes up{to{transform:translateY(-110vh)}}
+#over{position:fixed;inset:0;background:var(--pink);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:40;padding:1rem}
+.hug span{display:inline-block;font-size:5rem;transition:transform 1s}
+.hug.on .l{transform:translateX(18px)}.hug.on .r{transform:translateX(-18px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<section id="s1">
+ <div class="face tremble" id="f1">🥺</div>
+ <h1>Ummm... Baby? 🥺</h1>
+ <p class="sub">I have something to tell you...</p>
+ <button onclick="start()">Tap here, please? 👉👈</button>
+</section>
+
+<div id="rest" class="hide">
+<section id="s2">
+ <div class="face bob">🧸💔</div>
+ <h2>I’m really sorry, my love.</h2>
+ <div class="card"><p>I know I might have upset you, and honestly, that’s the last thing I ever wanted to do.</p><p>I don’t like knowing that I made you sad. If I could go back and handle things differently, I would.</p><p>You mean so much to me, and I never want you to feel like your feelings don’t matter.</p><p>I’m not here to make excuses. I’m here to say that I’m genuinely sorry. ❤️</p></div>
+ <div class="face" id="morph" style="margin-top:1rem">😭</div>
+</section>
+
+<section id="s3">
+ <h2>How sorry do you think I am?</h2>
+ <div class="face" id="f3">😢</div>
+ <div id="count">0%</div>
+ <p class="err hide" id="err">ERROR! NOT ENOUGH NUMBERS TO MEASURE HOW SORRY I AM.</p>
+ <button onclick="measure()">Measure my sorry level</button>
+</section>
+
+<section id="s4">
+ <h2>Please don’t stay mad 🥺</h2>
+ <div class="face" id="f4">🐰</div>
+ <p id="m4"></p>
+ <div style="position:relative;width:100%;min-height:9rem">
+  <button onclick="forgive()">I forgive you ❤️</button>
+  <button class="alt" id="mad" onclick="mad()" style="position:relative">Still mad 😤</button>
+ </div>
+ <button class="alt hide" id="hugbtn" onclick="forgive()">Give me a hug? 🤗</button>
+</section>
+
+<section id="s5">
+ <h2>My promise to you.</h2>
+ <div class="card letter"><div class="seal">💗</div><p>I promise to listen better, understand you more, and never take your feelings for granted.</p><p>I know love isn’t about being perfect. It’s about learning, growing and choosing each other even on difficult days.</p><p>I don’t expect everything to become okay instantly. I just hope you know how much I love you and how important you are to me.</p></div>
+</section>
+
+<section id="s6">
+ <div class="hug"><span>🐻</span><span>💞</span><span>🐰</span></div>
+ <h2>Can I have my favourite person back? 🥺</h2>
+ <p class="sub">One more hug, one more kiss, and a lifetime of making you smile.</p>
+ <button onclick="bigHug()">Sending you the biggest huggg! 🤗</button>
+</section>
+</div>
+
+<div id="over" onclick="this.style.display='none'">
+ <div class="hug" id="hg"><span class="l">🐻</span><span class="r">🐰</span></div>
+ <h1>I LOVE YOU SOOO MUCH, BABYYYY ❤️</h1>
+ <p class="sub">(tap anywhere)</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function burst(n,set){set=set||['💖','💕','✨','💗','🌸'];for(let i=0;i<n;i++){const e=document.createElement('span');e.className='fly';e.textContent=set[i%set.length];e.style.left='50vw';e.style.top='50vh';e.style.fontSize=(1+Math.random()*1.5)+'rem';e.style.setProperty('--x',(Math.random()-.5)*100+'vw');e.style.setProperty('--y',(Math.random()-.5)*100+'vh');e.style.setProperty('--r',Math.random()*360+'deg');document.body.appendChild(e);setTimeout(()=>e.remove(),1900)}}
+for(let i=0;i<14;i++){const h=document.createElement('span');h.className='bg';h.textContent=['💗','⭐','✨','🤍'][i%4];h.style.left=Math.random()*100+'vw';h.style.fontSize=(.8+Math.random())+'rem';h.style.animationDuration=(8+Math.random()*10)+'s';h.style.animationDelay=-Math.random()*15+'s';document.body.appendChild(h)}
+function start(){const f=$('f1');f.classList.remove('tremble');f.textContent='🥰';burst(16);setTimeout(()=>{$('rest').classList.remove('hide');$('s2').scrollIntoView();setTimeout(()=>$('morph').textContent='🥲',1500);setTimeout(()=>$('morph').textContent='🙂',3000);setTimeout(()=>$('morph').textContent='😊',4500)},700)}
+let measured=0;
+function measure(){if(measured)return;measured=1;const f=$('f3');f.textContent='😭';f.classList.add('tremble');let v=0,t=0;const iv=setInterval(()=>{t++;v=Math.min(1000000,Math.round(Math.pow(t,3.2)));$('count').textContent=v.toLocaleString()+'%';if(t%6==0)burst(6);if(v>=1000000){clearInterval(iv);burst(40);$('err').classList.remove('hide')}},40)}
+let tries=0;
+function mad(){tries++;const b=$('mad');b.style.left=(Math.random()*140-70)+'px';b.style.top=(Math.random()*60)+'px';$('f4').textContent='🐰💧';$('m4').textContent='Awww babyyy, I’m still here with my puppy eyes 🥺';$('hugbtn').classList.remove('hide')}
+function forgive(){burst(60,['💖','🎉','💕','🎊','✨']);$('f4').textContent='🐻🥳🐰';$('m4').innerHTML='<b style="color:var(--rose);font-size:1.8rem">YAYYYYY! I LOVE YOU SO MUCHHH! ❤️</b>';$('mad').classList.add('hide');$('hugbtn').classList.add('hide');setTimeout(()=>$('s5').scrollIntoView(),2600)}
+function bigHug(){const o=$('over');o.style.display='flex';$('hg').classList.remove('on');setTimeout(()=>$('hg').classList.add('on'),100);burst(70,['❤️','💖','💕','💗'])}
+</script>
+</body></html>
